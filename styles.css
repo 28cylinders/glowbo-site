@@ -1,0 +1,36 @@
+@font-face{font-family:Quicksand;src:url(fonts/quicksand.woff2) format("woff2");font-weight:300 700;font-display:swap}
+
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  padding:32px 20px;background:#F3EFFF;color:#1F1D1A;font-family:Quicksand,"Trebuchet MS",sans-serif}
+main{width:100%;display:grid;justify-items:center;gap:clamp(20px,4svh,40px)}
+h1{font-size:clamp(40px,6.4svh,64px);font-weight:700;line-height:1.1;letter-spacing:-.01em;color:#9479EA;text-align:center}
+
+.cloud{position:absolute;z-index:-1;width:190px;height:54px;border-radius:54px;background:#fff}
+.cloud::before,.cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud::before{width:84px;height:84px;left:32px;bottom:12px}
+.cloud::after{width:62px;height:62px;right:30px;bottom:16px}
+.c1{left:9%;top:24%}.c2{right:8%;top:17%;scale:.75}.c3{left:15%;bottom:14%;scale:.7}.c4{right:12%;bottom:22%;scale:1.15}
+
+/* The balloon is a button, and Bo answers. */
+.logo{position:relative;width:min(100%,68svh,660px)}
+.logo button{display:block;width:100%;border:0;padding:0;background:none;color:inherit;cursor:pointer;border-radius:40px;-webkit-tap-highlight-color:transparent}
+.logo button:focus-visible{outline:3px solid #1F1D1A;outline-offset:6px}
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+.balloon{animation:rise 1.6s cubic-bezier(.2,.9,.3,1) both,bob 6s 1.6s ease-in-out infinite}
+.hop{animation:hop .9s ease-in-out}
+.says{position:absolute;left:62%;bottom:9%;padding:10px 20px;border-radius:24px 24px 24px 4px;background:#fff;font-size:clamp(18px,2.6svh,26px);font-weight:600;line-height:1.25;white-space:nowrap;transform-origin:0 100%}
+.says.pop{animation:pop .3s ease-out}
+@keyframes rise{from{transform:translateY(150px)}}
+@keyframes bob{50%{transform:translateY(7px)}}
+@keyframes hop{40%{transform:translateY(-3%)}}
+@keyframes pop{from{transform:scale(.6)}}
+
+@media(max-width:700px){
+  .logo{width:min(100%,60svh)}
+  .says{left:59%;width:max-content;max-width:42%;white-space:normal;padding:8px 13px;font-size:17px}
+  .c1{left:-90px;top:9%}.c2{right:-70px;top:14%}.c3{left:-60px;bottom:9%}.c4{right:-90px;bottom:4%}
+}
+@media(max-height:480px){.c4{display:none}}
+@media(prefers-reduced-motion:reduce){.balloon,.hop,.says.pop{animation:none}}
