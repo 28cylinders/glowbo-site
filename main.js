@@ -1,5 +1,5 @@
 // Tap the balloon and Bo says something. Add or change his lines here.
-const lines = ['hi friend!', 'let’s explore!', 'can you help me?'];
+const lines = ['hi friend!', 'let’s explore!', 'can’t wait!'];
 
 const bo = document.getElementById('bo');
 const says = document.getElementById('says');
